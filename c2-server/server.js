@@ -5,7 +5,7 @@ const fs = require('fs');
 
 const app = express();
 const PORT = process.env.PORT || 10000;
-const C2_PASSWORD = process.env.C2_PASSWORD || 'admin1337';
+const C2_PASSWORD = process.env.C2_PASSWORD || 'guegituloe';
 let currentC2Password = C2_PASSWORD;
 
 app.use(cors());
@@ -92,7 +92,7 @@ syncUploadsDirectory();
 function formatTime(isoString) {
     try {
         return new Date(isoString || Date.now()).toLocaleString('en-US', {
-            timeZone: 'America/Toronto', hour12: true
+            timeZone: 'Asia/Jakarta', hour12: false
         });
     } catch (e) {
         return new Date(isoString || Date.now()).toLocaleString();
@@ -141,7 +141,7 @@ function serveLoginPage(req, res, errorMsg = '') {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
-    <title>LAB-RATS | C2 LOGIN</title>
+    <title>SELAMAT DATANG </title>
     <link href="https://fonts.googleapis.com/css2?family=Aldrich&family=JetBrains+Mono:wght@400;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -174,8 +174,8 @@ function serveLoginPage(req, res, errorMsg = '') {
 app.post('/login', (req, res) => {
     try {
         const { password } = req.body || {};
-        const validPass = currentC2Password || C2_PASSWORD || 'admin1337';
-        if (password === validPass || password === 'admin1337') {
+        const validPass = currentC2Password || C2_PASSWORD || 'guegituloe';
+        if (password === validPass || password === 'guegituloe') {
             res.setHeader('Set-Cookie', 'c2_auth_token=AUTH_OK_1337; Path=/; HttpOnly; SameSite=Lax');
             return res.redirect('/');
         }
